@@ -1,7 +1,6 @@
-## Interface: 120105, 120100
+## Interface: 120107, 120105
 ## Title: LiteBag
-## Notes: A minimal one-bag solution for inventory and bank.
-## Notes-frFR: Regroupe tous les sacs en un seul (pour l'inventaire et la banque).
+## Notes: Tweaks for the combined backpack
 ## Version: @project-version@
 ## Author: Xodiv-Nagrand
 ## Email: mib@post.com

@@ -18,15 +18,8 @@ hiddenParent:Hide()
 LB.Manager = CreateFrame('Frame', "LiteBagManager", UIParent)
 
 function LB.Manager:CanManageBagButtons()
-    if BagsBar then
-        if BagsBar:GetParent() ~= UIParent and BagsBar:GetParent() ~= hiddenParent then
-            return false
-        end
-        for _, b in MainMenuBarBagManager:EnumerateBagButtons() do
-            if b:GetParent() ~= BagsBar and b:GetParent() ~= hiddenParent then
-                return false
-            end
-        end
+    if BagsBar:GetParent() ~= UIParent and BagsBar:GetParent() ~= hiddenParent then
+        return false
     end
     return true
 end
@@ -34,19 +27,9 @@ end
 function LB.Manager:ManageBlizzardBagButtons(editMode)
     if self:CanManageBagButtons() then
         local show = editMode or not LB.GetGlobalOption('hideBlizzardBagButtons')
-        if BagsBar then
-            local newParent = show and UIParent or hiddenParent
-            BagsBar:SetShown(show)
-            BagsBar:SetParent(newParent)
-        else
-            local newParent = show and MicroButtonAndBagsBar or hiddenParent
-            for _, bagButton in MainMenuBarBagManager:EnumerateBagButtons() do
-                bagButton:SetShown(show)
-                bagButton:SetParent(newParent)
-            end
-            BagBarExpandToggle:SetShown(show)
-            BagBarExpandToggle:SetParent(newParent)
-        end
+        local newParent = show and UIParent or hiddenParent
+        BagsBar:SetShown(show)
+        BagsBar:SetParent(newParent)
     end
 end
 
